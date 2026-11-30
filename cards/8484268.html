@@ -331,9 +331,9 @@ html.embed-season .col-career, html.embed-career .col-season { display: none; }
     <div class="section-label">Percentile vs. NHL Goalies</div>
     <div class="components">
       <div class="comp-row" title="+1.1 goals saved above expected">
-        <span class="comp-name bad" title="+1.1 goals saved above expected">Goals Saved</span>
-        <div class="bar-track"><div class="bar-fill red" style="width:2%"></div></div>
-        <span class="pct-badge red">0th</span>
+        <span class="comp-name mid" title="+1.1 goals saved above expected">Goals Saved</span>
+        <div class="bar-track"><div class="bar-fill amber" style="width:50%"></div></div>
+        <span class="pct-badge amber">50th</span>
       </div>
       <div class="comp-row">
         <span class="comp-name good">High-Danger</span>
@@ -347,8 +347,8 @@ html.embed-season .col-career, html.embed-career .col-season { display: none; }
       </div>
       <div class="comp-row">
         <span class="comp-name bad">Low-Danger</span>
-        <div class="bar-track"><div class="bar-fill red" style="width:2%"></div></div>
-        <span class="pct-badge red">0th</span>
+        <div class="bar-track"><div class="bar-fill red" style="width:25%"></div></div>
+        <span class="pct-badge red">25th</span>
       </div>
       <div class="comp-row" title="80 shots faced">
         <span class="comp-name bad" title="80 shots faced">Workload</span>
@@ -381,7 +381,7 @@ html.embed-season .col-career, html.embed-career .col-season { display: none; }
       </div>
       <div class="brand-right">
         <div class="brand-url">blueprinthockeyanalytics.com</div>
-        <div class="brand-date">Data thru 2026-27 &middot; Updated Nov 25, 2026</div>
+        <div class="brand-date">Data thru 2026-27 &middot; Updated Nov 30, 2026</div>
       </div>
     </div>
   </div>
@@ -513,7 +513,7 @@ html.embed-season .col-career, html.embed-career .col-season { display: none; }
       </div>
       <div class="brand-right">
         <div class="brand-url">blueprinthockeyanalytics.com</div>
-        <div class="brand-date">Data thru 2026-27 &middot; Updated Nov 25, 2026</div>
+        <div class="brand-date">Data thru 2026-27 &middot; Updated Nov 30, 2026</div>
       </div>
     </div>
   </div>
@@ -552,7 +552,7 @@ function makeCareerChart(canvasId) {
   data: {
     labels: ['24-25', '25-26', '26-27 (pace)'],
     datasets: [{
-      data: [0.01, 0.16, 2.14],
+      data: [0.01, 0.15, 2.14],
       borderColor: '#041E42',
       borderWidth: 2.5,
       segment: { borderDash: (c) => [false, false, true][c.p1DataIndex] ? [6, 4] : undefined },
@@ -590,10 +590,10 @@ function makeCareerChart(canvasId) {
           peak: {
             type: 'label',
             xValue: 1,
-            yValue: 0.16,
+            yValue: 0.15,
             yAdjust: -15,
             xAdjust: 0,
-            content: ['PEAK 0.2'],
+            content: ['PEAK 0.1'],
             color: '#9A6B00',
             font: { size: 9, weight: '800', family: 'Inter' },
             display: true

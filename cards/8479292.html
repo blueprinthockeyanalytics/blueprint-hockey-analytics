@@ -392,7 +392,7 @@ html.embed-season .col-career, html.embed-career .col-season { display: none; }
       </div>
       <div class="brand-right">
         <div class="brand-url">blueprinthockeyanalytics.com</div>
-        <div class="brand-date">Data thru 2026-27 &middot; Updated Nov 25, 2026</div>
+        <div class="brand-date">Data thru 2026-27 &middot; Updated Nov 30, 2026</div>
       </div>
     </div>
   </div>
@@ -474,18 +474,18 @@ html.embed-season .col-career, html.embed-career .col-season { display: none; }
     <div class="components">
       <div class="comp-row" title="-7.2 goals saved above expected, last 3 seasons">
         <span class="comp-name bad" title="-7.2 goals saved above expected, last 3 seasons">Goals Saved</span>
-        <div class="bar-track"><div class="bar-fill red" style="width:25%"></div></div>
-        <span class="pct-badge red">25th</span>
-      </div>
-      <div class="comp-row">
-        <span class="comp-name bad">High-Danger</span>
         <div class="bar-track"><div class="bar-fill red" style="width:28%"></div></div>
         <span class="pct-badge red">28th</span>
       </div>
       <div class="comp-row">
+        <span class="comp-name bad">High-Danger</span>
+        <div class="bar-track"><div class="bar-fill red" style="width:26%"></div></div>
+        <span class="pct-badge red">26th</span>
+      </div>
+      <div class="comp-row">
         <span class="comp-name mid">Medium-Danger</span>
-        <div class="bar-track"><div class="bar-fill amber" style="width:46%"></div></div>
-        <span class="pct-badge amber">46th</span>
+        <div class="bar-track"><div class="bar-fill amber" style="width:47%"></div></div>
+        <span class="pct-badge amber">47th</span>
       </div>
       <div class="comp-row">
         <span class="comp-name mid">Low-Danger</span>
@@ -494,8 +494,8 @@ html.embed-season .col-career, html.embed-career .col-season { display: none; }
       </div>
       <div class="comp-row" title="2709 shots faced, last 3 seasons">
         <span class="comp-name bad" title="2709 shots faced, last 3 seasons">Workload</span>
-        <div class="bar-track"><div class="bar-fill red" style="width:35%"></div></div>
-        <span class="pct-badge red">35th</span>
+        <div class="bar-track"><div class="bar-fill red" style="width:34%"></div></div>
+        <span class="pct-badge red">34th</span>
       </div>
     </div>
 
@@ -542,7 +542,7 @@ html.embed-season .col-career, html.embed-career .col-season { display: none; }
       </div>
       <div class="brand-right">
         <div class="brand-url">blueprinthockeyanalytics.com</div>
-        <div class="brand-date">Data thru 2026-27 &middot; Updated Nov 25, 2026</div>
+        <div class="brand-date">Data thru 2026-27 &middot; Updated Nov 30, 2026</div>
       </div>
     </div>
   </div>
@@ -581,7 +581,7 @@ function makeCareerChart(canvasId) {
   data: {
     labels: ['15-16', '16-17', '17-18', '18-19', '19-20', '21-22', '22-23', '23-24', '24-25', '25-26', '26-27 (pace)'],
     datasets: [{
-      data: [0.21, 0.48, 1.11, 0.08, 0.12, 0.91, 0.63, 3.9, 2.12, 0.11, -4.88],
+      data: [0.21, 0.48, 1.1, 0.08, 0.12, 0.91, 0.63, 3.89, 2.12, 0.11, -4.91],
       borderColor: '#041E42',
       borderWidth: 2.5,
       segment: { borderDash: (c) => [false, false, false, false, false, false, false, false, false, false, true][c.p1DataIndex] ? [6, 4] : undefined },
@@ -619,7 +619,7 @@ function makeCareerChart(canvasId) {
           peak: {
             type: 'label',
             xValue: 7,
-            yValue: 3.9,
+            yValue: 3.89,
             yAdjust: -15,
             xAdjust: 0,
             content: ['PEAK 3.9'],
