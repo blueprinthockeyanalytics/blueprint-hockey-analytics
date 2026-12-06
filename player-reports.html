@@ -501,6 +501,7 @@ form.addEventListener('submit', function(e) {
     if (response.ok) {
       form.style.display = 'none';
       document.getElementById('pr-success').style.display = 'block';
+      if (window.fbq) fbq('track', 'Lead');   // Meta Pixel: report request sent
     } else {
       alert('Something went wrong submitting your request — please try again or email us directly.');
     }
