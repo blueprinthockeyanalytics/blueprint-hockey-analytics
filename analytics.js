@@ -17,8 +17,9 @@
 // Meta Pixel (Facebook/Instagram ads): counts page views so ads can be measured and
 // retargeted. Same rules as above: not inside embedded frames, not on localhost.
 (function () {
-  var PIXEL_ID = "1056241234171126";
-  if (!PIXEL_ID) return;
+  // Blueprint Hockey Analytics business portfolio pixel (the one connected to the ad account).
+  var PIXEL_IDS = ["976039942036417"];
+  if (!PIXEL_IDS.length) return;
   if (window.top !== window.self) return;
   if (/^(localhost|127\.)/.test(location.hostname)) return;
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -28,6 +29,6 @@
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', PIXEL_ID);
+  PIXEL_IDS.forEach(function (id) { fbq('init', id); });
   fbq('track', 'PageView');
 })();
