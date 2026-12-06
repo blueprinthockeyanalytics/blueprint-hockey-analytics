@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="assets/bp-favicon.png">
+<link rel="apple-touch-icon" href="assets/bp-favicon.png">
+<title>Thanks for your order — Blueprint Hockey</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="shared.css?v=4">
+<style>
+.ty-wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 72px; text-align: center; }
+.ty-check { width: 76px; height: 76px; border-radius: 50%; background: #E8F5EE; color: #1a7a3c; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 40px; font-weight: 800; }
+.ty-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 44px; color: var(--navy); text-transform: uppercase; letter-spacing: -0.5px; line-height: 1; }
+.ty-sub { font-size: 16px; color: var(--muted); margin-top: 12px; line-height: 1.6; }
+.ty-steps { text-align: left; margin: 36px auto 0; max-width: 520px; display: flex; flex-direction: column; gap: 14px; }
+.ty-step { display: flex; gap: 14px; align-items: flex-start; background: #F7F8FA; border-radius: 12px; padding: 16px 18px; }
+.ty-num { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.ty-step b { display: block; color: var(--navy); font-size: 15px; margin-bottom: 2px; }
+.ty-step span { font-size: 14px; color: var(--text); line-height: 1.55; }
+.ty-cta { margin-top: 32px; font-size: 14px; color: var(--muted); }
+.ty-cta a { color: var(--navy); font-weight: 700; }
+@media (max-width: 720px) { .ty-title { font-size: 34px; } .ty-wrap { padding: 40px 18px 56px; } }
+</style>
+<script src="analytics.js" defer></script>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<div class="ty-wrap">
+  <div class="ty-check">&#10003;</div>
+  <div class="ty-title">Thanks, your order is in!</div>
+  <div class="ty-sub">Your payment went through and a receipt is on its way to your email.</div>
+  <div class="ty-steps">
+    <div class="ty-step"><div class="ty-num">1</div><div><b>We confirm the details</b><span>We check that we have enough of his games tracked (at least 10) and email you if we need anything.</span></div></div>
+    <div class="ty-step"><div class="ty-num">2</div><div><b>We build the report</b><span>Our team analyzes his games shift by shift and combines it with the analytics from those games.</span></div></div>
+    <div class="ty-step"><div class="ty-num">3</div><div><b>You get it by email</b><span>Your one-page Blueprint report, with where he ranks against his teammates and what to work on next.</span></div></div>
+  </div>
+  <div class="ty-cta">Questions anytime: <a href="mailto:blueprinthockeyanalytics@gmail.com">blueprinthockeyanalytics@gmail.com</a> &middot; <a href="https://www.instagram.com/blueprinthockeyanalytics/" target="_blank" rel="noopener">@blueprinthockeyanalytics</a></div>
+</div>
+
+<script>
+// Meta Pixel "Purchase" for ads. Stripe payment links redirect here with
+// ?pkg=single|5pack|team&rate=founding|regular&qty=N&session_id={CHECKOUT_SESSION_ID}
+// Fires once per checkout (session id remembered so a refresh doesn't double count).
+(function () {
+  var q = new URLSearchParams(location.search);
+  var PRICES = { single: { founding: 149, regular: 200 }, "5pack": { founding: 649, regular: 800 }, team: { founding: 75, regular: 100 } };
+  var pkg = q.get("pkg") || "single", rate = q.get("rate") || "founding";
+  var unit = (PRICES[pkg] || PRICES.single)[rate] || 149;
+  var qty = Math.max(1, parseInt(q.get("qty") || (pkg === "team" ? "15" : "1"), 10) || 1);
+  var value = Number(q.get("value")) || unit * (pkg === "team" ? qty : 1);
+  var sid = q.get("session_id") || "";
+  var key = "bp_purchase_" + sid;
+  try { if (sid && localStorage.getItem(key)) return; } catch (e) {}
+  var tries = 0;
+  (function fire() {
+    if (window.fbq) {
+      fbq("track", "Purchase", { value: value, currency: "CAD", content_name: "Blueprint Player Report", content_type: "product", content_ids: [pkg] }, sid ? { eventID: sid } : undefined);
+      try { if (sid) localStorage.setItem(key, "1"); } catch (e) {}
+    } else if (tries++ < 40) { setTimeout(fire, 150); }
+  })();
+})();
+</script>
+
+<div class="bp-footer">
+  <strong>Blueprint Hockey</strong> &middot; blueprinthockeyanalytics.com &middot; Model v12
+  <div class="bp-social">
+    <a href="https://www.facebook.com/blueprinthockeyanalytics" target="_blank" rel="noopener" aria-label="Blueprint Hockey on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.23 2.68.23v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><span>Blueprint Hockey Analytics</span></a>
+    <a href="https://www.instagram.com/blueprinthockeyanalytics/" target="_blank" rel="noopener" aria-label="Blueprint Hockey on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 9.9 2.6 10.3 2.6 12s0 2.1.1 3.3c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm5.1-8.3a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg><span>@blueprinthockeyanalytics</span></a>
+    <a href="https://x.com/BlueprintHky" target="_blank" rel="noopener" aria-label="Blueprint Hockey on X"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-6.9-6.1 6.9H1.4l7.9-9L.9 2.3h7l4.8 6.3 5.5-6.3zm-1.2 17.4h1.9L7 4.2H5L17 19.7z"/></svg><span>@BlueprintHky</span></a>
+  </div>
+  <div class="bp-footer-legal"><a href="mailto:blueprinthockeyanalytics@gmail.com">blueprinthockeyanalytics@gmail.com</a> &middot; <a href="privacy.html">Privacy Policy</a></div>
+</div>
+
+<script src="nav-search.js?v=7"></script>
+<script>
+fetch('nav.html').then(r => r.text()).then(html => {
+  document.getElementById('nav-placeholder').innerHTML = html;
+  
+  bpInitNavSearch();
+});
+</script>
+</body>
+</html>
