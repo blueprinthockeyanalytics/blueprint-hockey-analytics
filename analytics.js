@@ -17,7 +17,7 @@
 // Meta Pixel (Facebook/Instagram ads): counts page views so ads can be measured and
 // retargeted. Same rules as above: not inside embedded frames, not on localhost.
 (function () {
-  var PIXEL_ID = "1181372154587156";
+  var PIXEL_ID = "1056241234171126";
   if (!PIXEL_ID) return;
   if (window.top !== window.self) return;
   if (/^(localhost|127\.)/.test(location.hostname)) return;
