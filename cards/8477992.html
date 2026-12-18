@@ -337,8 +337,8 @@ html.embed-season .col-career, html.embed-career .col-season { display: none; }
       </div>
       <div class="comp-row">
         <span class="comp-name good">High-Danger</span>
-        <div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div>
-        <span class="pct-badge green">100th</span>
+        <div class="bar-track"><div class="bar-fill green" style="width:96%"></div></div>
+        <span class="pct-badge green">96th</span>
       </div>
       <div class="comp-row">
         <span class="comp-name bad">Medium-Danger</span>
@@ -392,7 +392,7 @@ html.embed-season .col-career, html.embed-career .col-season { display: none; }
       </div>
       <div class="brand-right">
         <div class="brand-url">blueprinthockeyanalytics.com</div>
-        <div class="brand-date">Data thru 2026-27 &middot; Updated Dec 14, 2026</div>
+        <div class="brand-date">Data thru 2026-27 &middot; Updated Dec 18, 2026</div>
       </div>
     </div>
   </div>
@@ -466,14 +466,14 @@ html.embed-season .col-career, html.embed-career .col-season { display: none; }
       <div class="stat-box"><div class="stat-val">48</div><div class="stat-lbl">Total GP</div></div>
       <div class="stat-box"><div class="stat-val">.886</div><div class="stat-lbl">SV%</div></div>
       <div class="stat-box"><div class="stat-val">.900</div><div class="stat-lbl">xSV%</div></div>
-      <div class="stat-box"><div class="stat-val">-18.8</div><div class="stat-lbl">GSAx</div></div>
+      <div class="stat-box"><div class="stat-val">-18.9</div><div class="stat-lbl">GSAx</div></div>
       <div class="stat-box"><div class="stat-val">-0.17</div><div class="stat-lbl">GSAx/100</div></div>
     </div>
 
     <div class="section-label">3-Year Percentile vs. NHL Goalies</div>
     <div class="components">
-      <div class="comp-row" title="-18.8 goals saved above expected, last 3 seasons">
-        <span class="comp-name bad" title="-18.8 goals saved above expected, last 3 seasons">Goals Saved</span>
+      <div class="comp-row" title="-18.9 goals saved above expected, last 3 seasons">
+        <span class="comp-name bad" title="-18.9 goals saved above expected, last 3 seasons">Goals Saved</span>
         <div class="bar-track"><div class="bar-fill red" style="width:12%"></div></div>
         <span class="pct-badge red">12th</span>
       </div>
@@ -494,8 +494,8 @@ html.embed-season .col-career, html.embed-career .col-season { display: none; }
       </div>
       <div class="comp-row" title="1960 shots faced, last 3 seasons">
         <span class="comp-name bad" title="1960 shots faced, last 3 seasons">Workload</span>
-        <div class="bar-track"><div class="bar-fill red" style="width:15%"></div></div>
-        <span class="pct-badge red">15th</span>
+        <div class="bar-track"><div class="bar-fill red" style="width:13%"></div></div>
+        <span class="pct-badge red">13th</span>
       </div>
     </div>
 
@@ -542,7 +542,7 @@ html.embed-season .col-career, html.embed-career .col-season { display: none; }
       </div>
       <div class="brand-right">
         <div class="brand-url">blueprinthockeyanalytics.com</div>
-        <div class="brand-date">Data thru 2026-27 &middot; Updated Dec 14, 2026</div>
+        <div class="brand-date">Data thru 2026-27 &middot; Updated Dec 18, 2026</div>
       </div>
     </div>
   </div>
@@ -581,7 +581,7 @@ function makeCareerChart(canvasId) {
   data: {
     labels: ['19-20', '20-21', '21-22', '22-23', '23-24', '24-25', '25-26', '26-27 (pace)'],
     datasets: [{
-      data: [-0.36, -0.43, -2.55, 0.27, -1.07, 0.35, -0.95, -4.06],
+      data: [-0.36, -0.43, -2.55, 0.27, -1.08, 0.34, -0.96, -4.09],
       borderColor: '#041E42',
       borderWidth: 2.5,
       segment: { borderDash: (c) => [false, false, false, false, false, false, false, true][c.p1DataIndex] ? [6, 4] : undefined },
@@ -619,7 +619,7 @@ function makeCareerChart(canvasId) {
           peak: {
             type: 'label',
             xValue: 5,
-            yValue: 0.35,
+            yValue: 0.34,
             yAdjust: -15,
             xAdjust: 0,
             content: ['PEAK 0.3'],

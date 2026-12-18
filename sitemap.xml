@@ -666,6 +666,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://blueprinthockeyanalytics.com/player?id=8476456</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://blueprinthockeyanalytics.com/player?id=8476457</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -832,11 +837,6 @@
   </url>
   <url>
     <loc>https://blueprinthockeyanalytics.com/player?id=8476889</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://blueprinthockeyanalytics.com/player?id=8476891</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3061,6 +3061,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://blueprinthockeyanalytics.com/player?id=8482634</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://blueprinthockeyanalytics.com/player?id=8482641</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -3372,6 +3377,11 @@
   </url>
   <url>
     <loc>https://blueprinthockeyanalytics.com/player?id=8483436</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://blueprinthockeyanalytics.com/player?id=8483441</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
